@@ -1,0 +1,20 @@
+command /günlüködül:
+    trigger:
+        set {_simdi} to now
+        if {son_odul::%uuid of player%} is set:
+            set {_gecen} to difference between {son_odul::%uuid of player%} and {_simdi}
+            if {_gecen} is less than 24 hours:
+                set {_kalan} to difference between 24 hours and {_gecen}
+                send action bar "&cGünlük ödül için biraz daha beklemelisin (&e%{_kalan}%&c)." to player
+                play sound "block.note_block.bass" with volume 0.7 and pitch 0.8 to player
+                stop
+        set {son_odul::%uuid of player%} to {_simdi}
+        give 16 diamond to player
+        play sound "entity.player.levelup" with volume 0.7 and pitch 1.4 to player
+        send "&8[&bSunucuAdı&8] &aGünlük ödülünü aldın!" to player
+
+command /odulsifirla <offline player>:
+    permission: op
+    trigger:
+        delete {son_odul::%uuid of arg-1%}
+        send "&a%arg-1% için günlük ödül bekleme süresi sıfırlandı." to player
